@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      STORE_INTEL_DB: /srv/store-intelligence/data/store_intel.sqlite3
+    volumes:
+      - ./data:/srv/store-intelligence/data
+      - ./CCTV Footage:/srv/store-intelligence/CCTV Footage:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
